@@ -3,10 +3,10 @@ Imports System.Runtime.InteropServices
 Imports System.Text
 ''' <summary>CSV解析と文字コード判定。Shift_JISはWindows標準APIで変換し外部ライブラリを使わない。</summary>
 Public Module CsvEngine
-    <DllImport("kernel32.dll", SetLastError:=True)>
+    <DllImport("kernel32.dll", CharSet:=CharSet.Unicode, SetLastError:=True)>
     Private Function MultiByteToWideChar(codePage As Integer, flags As Integer, src As Byte(), srcLen As Integer, dst As Char(), dstLen As Integer) As Integer
     End Function
-    <DllImport("kernel32.dll", SetLastError:=True)>
+    <DllImport("kernel32.dll", CharSet:=CharSet.Unicode, SetLastError:=True)>
     Private Function WideCharToMultiByte(codePage As Integer, flags As Integer, src As Char(), srcLen As Integer, dst As Byte(), dstLen As Integer, defChar As IntPtr, usedDef As IntPtr) As Integer
     End Function
     Public Function DecodeBytes(bytes As Byte(), ByRef encodingName As String) As String
